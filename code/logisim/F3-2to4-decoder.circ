@@ -9264,7 +9264,24 @@
     <comp loc="(1380,400)" name="Decoder24"/>
     <comp loc="(610,370)" name="Fetch"/>
     <comp loc="(620,510)" name="GPR"/>
-    <wire from="(100,710)" to="(100,720)"/>
+        <comp lib="0" loc="(1150,1740)" name="Ground"/>
+    <comp lib="0" loc="(480,1730)" name="Power">
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(840,1710)" name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="incoming" val="8"/>
+    </comp>
+    <comp lib="6" loc="(1070,1660)" name="Hex Digit Display"/>
+    <comp lib="6" loc="(1130,1660)" name="Hex Digit Display"/>
+    <comp loc="(780,1710)" name="Reg8"/>
+<wire from="(100,710)" to="(100,720)"/>
     <wire from="(100,720)" to="(200,720)"/>
     <wire from="(1030,400)" to="(1030,410)"/>
     <wire from="(1030,400)" to="(1160,400)"/>
@@ -9371,7 +9388,36 @@
     <wire from="(840,530)" to="(910,530)"/>
     <wire from="(880,340)" to="(880,610)"/>
     <wire from="(880,610)" to="(1280,610)"/>
-  </circuit>
+     <wire from="(1070,1660)" to="(1070,1760)"/>
+    <wire from="(1090,1660)" to="(1090,1720)"/>
+    <wire from="(1090,1720)" to="(1150,1720)"/>
+    <wire from="(1130,1660)" to="(1130,1690)"/>
+    <wire from="(1150,1660)" to="(1150,1720)"/>
+    <wire from="(1150,1720)" to="(1150,1740)"/>
+    <wire from="(280,1750)" to="(560,1750)"/>
+    <wire from="(320,1710)" to="(560,1710)"/>
+    <wire from="(340,1980)" to="(340,2110)"/>
+    <wire from="(340,1980)" to="(570,1980)"/>
+    <wire from="(340,2110)" to="(1730,2110)"/>
+    <wire from="(430,1770)" to="(560,1770)"/>
+    <wire from="(460,1860)" to="(620,1860)"/>
+    <wire from="(480,1730)" to="(560,1730)"/>
+    <wire from="(480,1940)" to="(480,2180)"/>
+    <wire from="(480,1940)" to="(510,1940)"/>
+    <wire from="(480,2180)" to="(1700,2180)"/>
+    <wire from="(510,1940)" to="(510,1950)"/>
+    <wire from="(510,1940)" to="(570,1940)"/>
+    <wire from="(620,1860)" to="(620,1960)"/>
+    <wire from="(780,1710)" to="(840,1710)"/>
+    <wire from="(860,1690)" to="(1130,1690)"/>
+    <wire from="(860,1700)" to="(860,1760)"/>
+    <wire from="(860,1760)" to="(1070,1760)"/>
+    <wire from="(320,370)" to="(320,1710)"/>
+    <wire from="(280,390)" to="(280,1750)"/>
+    <wire from="(940,1040)" to="(1020,1040)"/>
+    <wire from="(1020,1040)" to="(1020,1770)"/>
+    <wire from="(1020,1770)" to="(560,1770)"/>
+   </circuit>
   <circuit name="Adder8">
     <a name="appearance" val="logisim_evolution"/>
     <a name="circuit" val="Adder8"/>
