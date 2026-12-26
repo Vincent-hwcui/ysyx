@@ -1,5 +1,5 @@
-# 仿真验证目录
+# 仿真记录
 
-目录已建好，目前是空的。D 阶段开始写 RTL 时才会用到：testbench 放在 `testbench/`，波形截图放在 `waves/`。
+目前的 Logisim 结果随工程一起保存。运行 [miniRV](../code/logisim/F6/README.md) 时，先看 PC 有没有进入对应程序的 halt，再查看寄存器 a0。
 
-具体做法见官方讲义，做到那一步再补这里的内容。
+[查看 vga.hex 的屏幕输出](../code/logisim/F6/vga.png) · [查看 mem.hex 的两次运行对比](../logs/progress.md)

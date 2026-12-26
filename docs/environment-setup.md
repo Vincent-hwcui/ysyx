@@ -1,17 +1,15 @@
-# 开发环境搭建
+# 实验环境
 
-这一段还没开始动手，先把要装的东西和已知的问题记下来，做 E3 时再补实际操作中遇到的问题。
+F 阶段用 Windows 和 Logisim-evolution 4.1.0。复现 [miniRV](../code/logisim/F6/README.md) 的三个实验只需要 Logisim 和对应的测试程序。
 
-## 现在的情况
+## E3 准备在 Linux 上验证的工具
 
-日常在 Windows 上，F 阶段用的 Logisim 是图形界面软件，直接跑没问题。麻烦在后面：NEMU、AM、RISC-V 工具链、Verilator 这一串基本都在 Linux 下用，官方也是按 Ubuntu 22.04 写的讲义。
+| 用途 | 工具 |
+| --- | --- |
+| 编译和调试 C 程序 | GCC、Make、GDB、Python 3 |
+| 跑 NEMU | SDL2、readline |
+| 编译 RISC-V 程序 | RISC-V 交叉编译工具链 |
+| 跑 RTL 仿真、看波形 | Verilator、GTKWave |
+| 逻辑综合 | Yosys |
 
-这件事要在 F 阶段结束之前解决。
-
-## 到时候需要装的东西
-
-分四块。基础工具是编译器和调试那一套（gcc、make、gdb、python3），NEMU 还需要 SDL2 和 readline 的库来支持图形和命令行交互。第二块是 RISC-V 交叉编译工具链，官方的做法是从源码编，参数按 rv32im/ilp32 来配，编完用 `riscv32-unknown-elf-gcc --version` 验一下。第三块是仿真和综合：Verilator 用来跑 RTL 仿真，GTKWave 看波形，yosys 做逻辑综合。第四块是官方的工作区 ysyx-workbench，clone 下来之后记得 `git submodule update --init` 把 NEMU 和 AM 这些子模块拉全。
-
-## 暂时不确定的
-
-WSL 那条路走不通的情况下，虚拟机里跑 Verilator 和 GTKWave 卡不卡、需不需要配图形界面转发，这些等真装的时候再试。官方的文档里有一节专门讲环境问题，遇到报错先去那里对一遍。
+环境搭好以后，先编译一个小程序，再试试能不能打开波形。参考 [E3 讲义](https://ysyx.oscc.cc/docs/2407/e/3.html) 和 [工具链接](resources.md)。

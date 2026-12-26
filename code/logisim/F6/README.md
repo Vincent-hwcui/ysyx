@@ -2,6 +2,8 @@
 
 用 Logisim-evolution 4.1.0 打开 [F6-minirv.circ](F6-minirv.circ)，选择 `minirv` 主电路。处理器有 16 个 32 位通用寄存器，支持 `add`、`addi`、`lui`、`jalr`、`lw`、`sw`、`lbu`、`sb`。
 
+GitHub 版留空了指令 ROM。第一次打开看到全零是正常的。
+
 ## 运行
 
 1. 从 [F6 讲义](https://ysyx.oscc.cc/docs/2407/f/6.html) 下载并解压 [测试程序](https://ysyx.oscc.cc/slides/resources/archive/logisim-bin.tar.bz2)。
@@ -15,9 +17,11 @@
 | sum.hex | 6,000 | 224、228 | a0 = 0 |
 | vga.hex | 628,000 | DB0、DB4、DB8 | a0 = 0，屏幕显示下图 |
 
+[调试记录](../../../logs/progress.md) 里有两次运行 mem.hex 的对比。两次 a0 都是 0，只有一次跑到了 halt。
+
 ![vga.hex 在 miniRV 上的仿真输出](vga.png)
 
-## 看懂显示电路
+## 屏幕上的坐标从哪里来
 
 屏幕占用地址范围 `[0x20000000, 0x20040000)`。每个像素占 4 字节，用低 24 位表示 RGB 颜色。地址的第 2 到 9 位是 X，第 10 到 17 位是 Y。例如向 `0x20000408` 写一个字，就会更新第 1 行第 2 列的像素（从 0 开始计数）。
 
